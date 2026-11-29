@@ -162,3 +162,34 @@
 .form-section { padding: clamp(1.25rem,3vw,2rem); margin-top: 1rem; scroll-margin-top: 5.5rem; }
 .form-section > * + * { margin-top: 1.5rem; }
 .form-section > h2 { font-size: 1.35rem; font-weight: 650; scroll-margin-top: 5.5rem; }
+
+.forge-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  align-self: flex-start;
+  width: fit-content;
+  min-height: 44px;
+  padding-block: 8px;
+  border-radius: 4px;
+  color: hsl(var(--foreground));
+  font-size: clamp(1.5rem, 2vw, 1.75rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+.forge-wordmark-initial {
+  width: .76em;
+  height: .84em;
+  margin-right: -.035em;
+  align-self: baseline;
+  transform-origin: 22% 88%;
+  transition: transform 160ms ease, color 160ms ease;
+}
+.forge-wordmark:focus-visible .forge-wordmark-initial { color: hsl(var(--accent-ink)); }
+@media (hover: hover) {
+  .forge-wordmark:hover .forge-wordmark-initial { color: hsl(var(--accent-ink)); transform: rotate(-6deg); }
+}
+.forge-wordmark:active .forge-wordmark-initial { color: hsl(var(--ember)); transform: scale(.9); }
+@media (prefers-reduced-motion: reduce) {
+  .forge-wordmark .forge-wordmark-initial { transform: none !important; transition: none; }
+}
