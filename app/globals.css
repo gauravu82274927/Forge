@@ -164,24 +164,24 @@
 .form-section > h2 { font-size: 1.35rem; font-weight: 650; scroll-margin-top: 5.5rem; }
 
 .forge-wordmark {
-  display: inline-flex;
-  align-items: baseline;
-  align-self: flex-start;
+  display: inline-block;
+  white-space: nowrap;
   width: fit-content;
   min-height: 44px;
   padding-block: 8px;
   border-radius: 4px;
   color: hsl(var(--foreground));
-  font-size: clamp(1.5rem, 2vw, 1.75rem);
+  font-size: clamp(1.75rem, 2.3vw, 2rem);
   font-weight: 750;
   line-height: 1;
   letter-spacing: -.06em;
 }
 .forge-wordmark-initial {
-  width: .76em;
-  height: .84em;
+  display: inline-block;
+  width: .75em;
+  height: .75em;
+  vertical-align: -.01em;
   margin-right: -.035em;
-  align-self: baseline;
   transform-origin: 22% 88%;
   transition: transform 160ms ease, color 160ms ease;
 }
