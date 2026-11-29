@@ -63,7 +63,7 @@ export function SidebarLinks({ compact = false, onNavigate }: { compact?: boolea
       {!compact && user && <p className="forge-eyebrow px-3 pb-2">Workspace</p>}
       {user ? workspace.map(item) : item({ href: "/login", label: "Sign in", icon: LogIn })}
     </div>
-    <div className="mt-auto border-t pt-3">{item({ href: "/contact", label: "Help & contact", icon: LifeBuoy })}</div>
+    <div className="mt-auto border-t pt-3">{item({ href: "/contact", label: "Help & feedback", icon: LifeBuoy })}</div>
   </nav>;
 }
 
