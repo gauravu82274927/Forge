@@ -7,6 +7,6 @@ export const metadata: Metadata = {
     'Browse open team listings for hackathons, side projects, and open-source work.',
 };
 
-export default function TeamsPage({ searchParams }: { searchParams: { view?: string } }) {
-  return <TeamsBrowser showAll={searchParams.view === 'all'} />;
+export default function TeamsPage({ searchParams }: { searchParams: { view?: string; skill?: string } }) {
+  return <TeamsBrowser key={searchParams.skill || ""} initialSkill={typeof searchParams.skill === "string" ? searchParams.skill : ""} showAll={searchParams.view === 'all'} />;
 }

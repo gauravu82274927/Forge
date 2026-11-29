@@ -20,7 +20,7 @@ export function NavbarUser() {
   if (!user) {
     return (
       <div className="flex items-center gap-2">
-        <Button variant="ghost" size="sm" asChild>
+        <Button variant="ghost" size="sm" className="hidden sm:inline-flex" asChild>
           <Link href="/login">Sign In</Link>
         </Button>
         <Button size="sm" asChild>

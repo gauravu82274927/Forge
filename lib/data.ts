@@ -15,6 +15,7 @@ import type {
 
 export interface TeamPostQuery {
   search?: string;
+  skill?: string;
   category?: string;
   experience?: string;
   commitment?: string;
@@ -35,6 +36,7 @@ export async function fetchTeamPosts(query: TeamPostQuery = {}): Promise<TeamPos
   if (query.status !== 'all') req = req.eq('status', query.status ?? 'open');
   if (query.excludeDemo) req = req.eq('is_demo', false);
 
+  if (query.skill) req = req.contains('required_skills', [query.skill]);
   if (query.category) req = req.eq('category', query.category);
   if (query.experience) req = req.eq('experience_level', query.experience);
   if (query.commitment) req = req.eq('commitment', query.commitment);

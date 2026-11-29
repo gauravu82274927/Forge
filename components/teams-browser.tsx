@@ -37,7 +37,8 @@ const SORTS = [
   { value: 'positions', label: 'Most open positions' },
 ];
 
-export function TeamsBrowser({ showAll = false }: { showAll?: boolean }) {
+export function TeamsBrowser({ showAll = false, initialSkill = "" }: { showAll?: boolean; initialSkill?: string }) {
+  const [skill, setSkill] = useState(initialSkill);
   const [search, setSearch] = useState('');
   const [debounced, setDebounced] = useState('');
   const [category, setCategory] = useState('');
@@ -56,6 +57,7 @@ export function TeamsBrowser({ showAll = false }: { showAll?: boolean }) {
   const query = useMemo<TeamPostQuery>(
     () => ({
       search: debounced,
+      skill,
       status: showAll ? 'all' : 'open',
       excludeDemo: true,
       category: category || undefined,
@@ -63,7 +65,7 @@ export function TeamsBrowser({ showAll = false }: { showAll?: boolean }) {
       commitment: commitment || undefined,
       sort: sort as TeamPostQuery['sort'],
     }),
-    [debounced, category, experience, commitment, sort, showAll]
+    [debounced, skill, category, experience, commitment, sort, showAll]
   );
 
   useEffect(() => {
@@ -85,8 +87,9 @@ export function TeamsBrowser({ showAll = false }: { showAll?: boolean }) {
     };
   }, [query]);
 
-  const hasFilters = Boolean(search || category || experience || commitment);
+  const hasFilters = Boolean(skill || search || category || experience || commitment);
   const reset = () => {
+    setSkill('');
     setSearch('');
     setCategory('');
     setExperience('');
@@ -99,7 +102,7 @@ export function TeamsBrowser({ showAll = false }: { showAll?: boolean }) {
       <div className="forge-page-heading">
         <p className="forge-eyebrow mb-4">Discover / Team directory</p>
         <h1 className="text-4xl font-extrabold tracking-tight">
-          Your next commit starts here.
+          Find a project team
         </h1>
         <p className="mt-3 text-muted-foreground">
           Browse {showAll ? 'all' : 'open'} listings from students and developers building real
@@ -107,7 +110,7 @@ export function TeamsBrowser({ showAll = false }: { showAll?: boolean }) {
         </p>
       </div>
 
-      <MatchmakingPanel />
+      {skill && <Button variant="secondary" onClick={() => setSkill("")}>Skill: {skill} <X size={14} className="ml-2" aria-label="Remove skill filter"/></Button>}
 
       {/* Search + sort */}
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -223,6 +226,7 @@ export function TeamsBrowser({ showAll = false }: { showAll?: boolean }) {
           </div>
         )}
       </div>
+      <div className="mt-10"><MatchmakingPanel /></div>
     </div>
   );
 }

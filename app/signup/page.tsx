@@ -5,6 +5,6 @@ export const metadata: Metadata = {
   title: 'Create Account',
 };
 
-export default function SignupPage() {
-  return <AuthForm mode="signup" />;
+export default function SignupPage({ searchParams }: { searchParams: { intent?: string } }) {
+  return <AuthForm eventIntent={searchParams.intent === "event"} mode="signup" />;
 }

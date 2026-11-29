@@ -137,14 +137,14 @@ function EventDescription({ title, summary, details }: { title: string; summary?
   );
 }
 
-export function HackathonsHub() {
+export function HackathonsHub({ initialEvent = "", startPosting = false }: { initialEvent?: string; startPosting?: boolean }) {
   const [listings, setListings] = useState<Listing[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
-  const [selected, setSelected] = useState('');
+  const [selected, setSelected] = useState(initialEvent);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(isSupabaseConfigured);
   const [busy, setBusy] = useState(false);
-  const [showForm, setShowForm] = useState(false);
+  const [showForm, setShowForm] = useState(startPosting);
   const [formEvent, setFormEvent] = useState<Event | null>(null);
   const [importing, setImporting] = useState(false);
   const [notice, setNotice] = useState('');
@@ -278,7 +278,7 @@ export function HackathonsHub() {
         </div>
         {userId
           ? <Button onClick={() => { setFormEvent(null); setShowForm(!showForm); setError(''); }}><Plus className="mr-2 h-4 w-4" />{showForm ? 'Close form' : 'Post a listing'}</Button>
-          : <Button asChild><Link href="/login">Sign in to post</Link></Button>}
+          : <Button asChild><Link href="/login?intent=event">Sign in to post</Link></Button>}
       </section>
 
       {!isSupabaseConfigured && <p className="my-4 text-muted-foreground">Connect Supabase to load and publish listings.</p>}
@@ -348,6 +348,14 @@ export function HackathonsHub() {
                 <h2 className="break-words text-2xl font-bold">{active.event_name}</h2>
                 <div className="mt-3 flex flex-wrap items-center gap-4">
                   <span className="inline-flex items-center gap-2 text-sm text-muted-foreground"><Users size={16} aria-hidden />{participants.length} on Forge</span>
+                  <button type="button" className="text-sm underline underline-offset-4" onClick={async () => {
+                    const board = new URL('/hackathons', window.location.origin);
+                    board.searchParams.set('event', active.event_url);
+                    try {
+                      await navigator.clipboard.writeText(board.href);
+                      setNotice('Event board link copied.');
+                    } catch { setNotice('Share this board: ' + board.href); }
+                  }}>Copy board link</button>
                   <External url={active.event_url} label="Official event page" />
                   {userId && <Button size="sm" variant="outline" onClick={() => { setFormEvent(active); setShowForm(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Post for this event</Button>}
                 </div>

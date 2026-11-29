@@ -6,6 +6,6 @@ export const metadata: Metadata = {
   description: 'Find students and teams building for the same hackathon.',
 };
 
-export default function HackathonsPage() {
-  return <HackathonsHub />;
+export default function HackathonsPage({ searchParams }: { searchParams: { event?: string; post?: string } }) {
+  return <HackathonsHub key={JSON.stringify(searchParams)} initialEvent={searchParams.event} startPosting={searchParams.post === "1"} />;
 }

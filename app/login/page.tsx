@@ -5,6 +5,6 @@ export const metadata: Metadata = {
   title: 'Sign In',
 };
 
-export default function LoginPage() {
-  return <AuthForm mode="login" />;
+export default function LoginPage({ searchParams }: { searchParams: { intent?: string } }) {
+  return <AuthForm eventIntent={searchParams.intent === "event"} mode="login" />;
 }

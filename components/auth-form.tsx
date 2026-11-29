@@ -10,9 +10,10 @@ import { Label } from '@/components/ui/label';
 import { useAuth } from '@/components/auth-provider';
 import { isSupabaseConfigured } from '@/lib/supabase';
 
-export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
+export function AuthForm({ mode, eventIntent = false }: { mode: 'login' | 'signup'; eventIntent?: boolean }) {
   const { user, loading, signIn, signUp } = useAuth();
   const router = useRouter();
+  const destination = eventIntent ? "/hackathons?post=1" : "/";
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -23,8 +24,8 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
 
   // Already signed in (or just verified in another tab/email link): go home.
   useEffect(() => {
-    if (!loading && user) router.replace('/');
-  }, [loading, user, router]);
+    if (!loading && user) router.replace(destination);
+  }, [loading, user, router, destination]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,7 +58,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
         if (needsVerification) {
           setVerifyEmail(email.trim());
         } else {
-          router.push('/');
+          router.push(destination);
         }
       }
     } catch (err) {
@@ -97,7 +98,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
           Can&apos;t find it? Check your spam folder.
         </p>
         <Button className="mt-6" variant="outline" asChild>
-          <Link href="/login">Back to sign in</Link>
+          <Link href={eventIntent ? "/login?intent=event" : "/login"}>Back to sign in</Link>
         </Button>
       </div>
     );
@@ -188,9 +189,9 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
 
       <p className="mt-6 text-center text-sm text-muted-foreground">
         {mode === 'login' ? (
-          <>New to Forge? <Link href="/signup" className="font-semibold text-foreground underline-offset-4 hover:underline">Create an account</Link></>
+          <>New to Forge? <Link href={eventIntent ? "/signup?intent=event" : "/signup"} className="font-semibold text-foreground underline-offset-4 hover:underline">Create an account</Link></>
         ) : (
-          <>Already have an account? <Link href="/login" className="font-semibold text-foreground underline-offset-4 hover:underline">Sign in</Link></>
+          <>Already have an account? <Link href={eventIntent ? "/login?intent=event" : "/login"} className="font-semibold text-foreground underline-offset-4 hover:underline">Sign in</Link></>
         )}
       </p>
     </div>

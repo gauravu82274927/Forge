@@ -5,7 +5,9 @@ const columns = [
   {
     heading: 'Product',
     links: [
-      { href: '/teams', label: 'Discover Teams' },
+      { href: '/teams', label: 'Discover teams' },
+      { href: '/hackathons', label: 'Hackathons' },
+      { href: '/organizers', label: 'For organizers' },
       { href: '/teams/new', label: 'Post a Listing' },
       { href: '/dashboard', label: 'Dashboard' },
     ],
@@ -37,7 +39,7 @@ export function Footer() {
           <div>
             <ForgeWordmark />
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Less solo. More shipped. Forge helps students
+              Forge helps students
               discover teams and turn ideas into projects.
             </p>
           </div>
@@ -61,7 +63,7 @@ export function Footer() {
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-border/70 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Forge. A student collaboration platform.</p>
-          <p>Made for the next generation of builders.</p>
+
         </div>
       </div>
     </footer>

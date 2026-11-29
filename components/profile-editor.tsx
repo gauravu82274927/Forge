@@ -249,7 +249,8 @@ export function ProfileEditor() {
         </p>
       )}
 
-      <div className="mt-8 space-y-6 rounded-2xl border border-border bg-card p-6 sm:p-8">
+      <nav className="section-jumps" aria-label="Profile sections"><a href="#identity">About you</a><a href="#expertise">Skills and interests</a><a href="#availability">Availability and links</a></nav>
+      <div className="forge-panel form-section"><h2 id="identity">About you</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="display-name">Display name</Label>
@@ -330,6 +331,7 @@ export function ProfileEditor() {
           <p className="text-xs text-muted-foreground">{(profile.bio ?? '').length}/400</p>
         </div>
 
+        <h2 id="expertise">Skills and interests</h2>
         <TagSection
           label="Technical skills"
           hint="Pick what you actually work with"
@@ -354,6 +356,7 @@ export function ProfileEditor() {
           onToggle={(v) => toggleSkill(v, 'preferred_roles')}
         />
 
+        <h2 id="availability">Availability and links</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label>Availability</Label>

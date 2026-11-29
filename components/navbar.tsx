@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useAuth } from "@/components/auth-provider";
 import { useState } from "react";
-import { Menu, X, Code2, Zap } from "lucide-react";
+import { Menu, X, Code2, Zap, School } from "lucide-react";
 import { ForgeWordmark } from "@/components/forge-logo";
 import { NavbarUser } from "@/components/navbar-user";
 import { SearchDialog } from "@/components/search-dialog";
@@ -10,15 +11,17 @@ import { NotificationsBell } from "@/components/notifications-bell";
 import { MessagesLink } from "@/components/messages-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 const links = [
-  { href: "/teams", label: "Explore teams", icon: Code2 },
+  { href: "/teams", label: "Teams", icon: Code2 },
   { href: "/hackathons", label: "Hackathons", icon: Zap },
+  { href: "/organizers", label: "Organizers", icon: School },
 ];
 export function Navbar() {
+  const { user } = useAuth();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
         <div className="flex items-center gap-8">
           <ForgeWordmark />
           <nav
@@ -40,7 +43,7 @@ export function Navbar() {
           </nav>
         </div>
         <div className="flex items-center gap-1 sm:gap-2">
-          <div className="hidden sm:block">
+          <div>
             <SearchDialog />
           </div>
           <MessagesLink variant="icon" />
@@ -67,9 +70,11 @@ export function Navbar() {
         >
           {[
             ...links,
+            ...(user ? [
             { href: "/dashboard", label: "Dashboard" },
             { href: "/profile", label: "Your profile" },
-            { href: "/#how-it-works", label: "How it works" },
+            { href: "/messages", label: "Messages" },
+            ] : [{ href: "/login", label: "Sign in" }]),
           ].map((link) => (
             <Link
               key={link.href}

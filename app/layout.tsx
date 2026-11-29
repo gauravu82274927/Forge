@@ -1,4 +1,5 @@
 import './globals.css';
+import { PointerLight } from '@/components/pointer-light';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { AuthProvider } from '@/components/auth-provider';
@@ -32,6 +33,7 @@ export default function RootLayout({
           <AuthProvider>
             <div className="flex min-h-screen flex-col">
               <a href="#main-content" className="sr-only focus:not-sr-only focus:p-3">Skip to content</a>
+              <PointerLight />
               <Navbar />
               <ProfileBanner />
               <WorkspaceStrip />

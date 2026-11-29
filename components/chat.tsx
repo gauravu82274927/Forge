@@ -181,7 +181,7 @@ export function Chat() {
 
   return (
     <div className="mx-auto max-w-5xl px-3 py-3 sm:px-6 sm:py-8">
-      <h1 className={`text-3xl font-extrabold tracking-tight ${selected ? 'hidden md:block' : ''}`}>Your conversations.</h1>
+      <h1 className={`forge-page-heading text-3xl font-semibold tracking-tight ${selected ? 'hidden md:block' : ''}`}>Inbox</h1>
 
       {error && (
         <p role="alert" className="mt-4 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">

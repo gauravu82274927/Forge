@@ -217,7 +217,10 @@ export function ListingForm({ editId }: { editId?: string }) {
         </p>
       )}
 
-      <div className="forge-panel mt-8 space-y-6 p-5 sm:p-8">
+      <nav className="section-jumps" aria-label="Listing sections">
+        <a href="#project-brief">Project brief</a><a href="#open-roles">Open roles</a><a href="#how-to-apply">How to apply</a>
+      </nav>
+      <section className="forge-panel form-section" id="project-brief"><h2>Project brief</h2>
         <div className="space-y-1.5">
           <Label htmlFor="title">Project title</Label>
           <Input
@@ -271,6 +274,8 @@ export function ListingForm({ editId }: { editId?: string }) {
           {err('category')}
         </div>
 
+      </section>
+      <section className="forge-panel form-section" id="open-roles"><h2>Open roles</h2>
         <div className="space-y-1.5">
           <Label>Skills required</Label>
           <TagPicker
@@ -360,6 +365,8 @@ export function ListingForm({ editId }: { editId?: string }) {
           </Select>
         </div>
 
+      </section>
+      <section className="forge-panel form-section" id="how-to-apply"><h2>How to apply</h2>
         <div className="space-y-1.5">
           <Label htmlFor="instructions">Application instructions (optional)</Label>
           <Textarea
@@ -400,7 +407,7 @@ export function ListingForm({ editId }: { editId?: string }) {
             </>
           )}
         </Button>
-      </div>
+      </section>
     </div>
   );
 }
