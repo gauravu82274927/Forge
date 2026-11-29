@@ -41,10 +41,9 @@ export function SidebarLinks({ compact = false, onNavigate }: { compact?: boolea
       if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const panel = event.currentTarget;
       const rect = panel.getBoundingClientRect();
-      panel.style.setProperty("--pointer-x", (event.clientX - rect.left) + "px");
-      panel.style.setProperty("--pointer-y", (event.clientY - rect.top) + "px");
+      panel.style.setProperty("--ribbon-offset", ((event.clientX - rect.left) / rect.width * 8 - 4) + "px");
     }}
-    onPointerLeave={event => event.currentTarget.style.removeProperty("--pointer-y")}>
+    onPointerLeave={event => event.currentTarget.style.removeProperty("--ribbon-offset")}>
     {!compact && <div className="sidebar-prompt" aria-hidden="true">
       <span>~/forge</span><b>❯</b><code>{hovered ?? focused ?? path}</code><i />
     </div>}
@@ -54,6 +53,7 @@ export function SidebarLinks({ compact = false, onNavigate }: { compact?: boolea
       {!compact && user && <p className="forge-eyebrow px-3 pb-2">Workspace</p>}
       {user ? workspace.map(item) : item({ href: "/login", label: "Sign in", icon: LogIn })}
     </div>
+    <div aria-hidden="true" className="sidebar-binary-ribbon" />
     <div className="mt-auto border-t pt-3">{item({ href: "/contact", label: "Help & contact", icon: LifeBuoy })}</div>
   </nav>;
 }

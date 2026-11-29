@@ -201,7 +201,7 @@
 }
 
 .terminal-surface {
-  --background: 240 6% 5%;
+  --background: 0 0% 0%;
   --foreground: 36 20% 94%;
   --secondary: 240 4% 14%;
   --muted-foreground: 28 6% 69%;
@@ -212,10 +212,17 @@
   color: hsl(var(--foreground));
 }
 .terminal-surface :where(.border-t,.border-b) { border-color: hsl(var(--border)); }
-.terminal-nav {
-  background-image: radial-gradient(135px circle at var(--pointer-x,50%) var(--pointer-y,-180px), hsl(var(--ember) / .11), transparent),
-    radial-gradient(circle, #ffffff12 .7px, transparent .9px);
-  background-size: auto, 12px 12px;
+.sidebar-binary-ribbon {
+  flex: 1 0 72px;
+  max-height: 184px;
+  margin-block: auto;
+  pointer-events: none;
+  background-color: #faf4ef;
+  -webkit-mask: url("/sidebar-binary-ribbon.png") center / contain no-repeat;
+  mask: url("/sidebar-binary-ribbon.png") center / contain no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-binary-ribbon { transform: translateX(var(--ribbon-offset, 0px)); transition: transform 150ms ease-out; }
 }
 .sidebar-prompt {
   display: flex; align-items: center; gap: .4rem; min-height: 30px; padding: 0 .55rem;
