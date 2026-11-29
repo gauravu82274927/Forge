@@ -22,17 +22,32 @@ const workspace = [
 export function SidebarLinks({ compact = false, onNavigate }: { compact?: boolean; onNavigate?: () => void }) {
   const path = usePathname();
   const { user } = useAuth();
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [focused, setFocused] = useState<string | null>(null);
   const post = { href: "/teams/new", label: "Post a project", icon: Plus };
 
   function item({ href, label, icon: Icon }: typeof post) {
     const active = path === href || (href === "/teams" && path.startsWith("/teams/") && path !== post.href);
     return <Link key={href} href={href} onClick={onNavigate} aria-label={label}
+      onPointerEnter={event => { if (event.pointerType !== "touch") setHovered(href); }}
+      onPointerLeave={() => setHovered(null)} onFocus={() => setFocused(href)} onBlur={() => setFocused(null)}
       title={compact ? label : undefined} aria-current={active ? "page" : undefined}
       className={'sidebar-link' + (href === post.href ? ' sidebar-post' : '')}>
       <Icon size={19} aria-hidden="true" />{!compact && <span>{label}</span>}
     </Link>;
   }
-  return <nav aria-label="Site navigation" className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-3">
+  return <nav aria-label="Site navigation" className="terminal-nav flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3"
+    onPointerMove={event => {
+      if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const panel = event.currentTarget;
+      const rect = panel.getBoundingClientRect();
+      panel.style.setProperty("--pointer-x", (event.clientX - rect.left) + "px");
+      panel.style.setProperty("--pointer-y", (event.clientY - rect.top) + "px");
+    }}
+    onPointerLeave={event => event.currentTarget.style.removeProperty("--pointer-y")}>
+    {!compact && <div className="sidebar-prompt" aria-hidden="true">
+      <span>~/forge</span><b>❯</b><code>{hovered ?? focused ?? path}</code><i />
+    </div>}
     {item(post)}
     <div className="space-y-1">{discover.map(item)}</div>
     <div className="space-y-1 border-t pt-4">
@@ -45,7 +60,7 @@ export function SidebarLinks({ compact = false, onNavigate }: { compact?: boolea
 
 export function ForgeSidebar() {
   const [compact, setCompact] = useState(false);
-  return <aside className={'forge-sidebar' + (compact ? ' is-compact' : '')}>
+  return <aside className={'forge-sidebar terminal-surface' + (compact ? ' is-compact' : '')}>
     <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b px-4">
       {!compact && <ForgeWordmark />}
       <button type="button" className="mx-auto rounded-md p-2 hover:bg-secondary last:mr-0" aria-expanded={!compact}

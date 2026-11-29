@@ -20,7 +20,7 @@ export function Navbar() {
           <SheetTrigger asChild>
             <button type="button" aria-label="Open navigation" className="rounded-md p-2 hover:bg-secondary"><Menu size={20}/></button>
           </SheetTrigger>
-          <SheetContent side="left" className="flex max-w-72 flex-col gap-0 p-0" aria-describedby={undefined}>
+          <SheetContent side="left" className="terminal-surface flex max-w-72 flex-col gap-0 p-0" aria-describedby={undefined}>
             <SheetTitle className="sr-only">Forge navigation</SheetTitle>
             <div className="border-b px-4 py-2" onClick={() => setOpen(false)}><ForgeWordmark /></div>
             <SidebarLinks onNavigate={() => setOpen(false)} />
