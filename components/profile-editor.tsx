@@ -4,6 +4,9 @@ import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import Link from 'next/link';
 import {
   Camera,
+  Code2,
+  Fingerprint,
+  Link2,
   ExternalLink,
   Github,
   GraduationCap,
@@ -191,20 +194,23 @@ export function ProfileEditor() {
     .toUpperCase();
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <div className="forge-page-heading flex flex-wrap items-center gap-4">
-        <Avatar className="h-20 w-20">
-          <AvatarImage src={profile.avatar_url ?? undefined} alt="Your profile picture" />
-          <AvatarFallback className="bg-accent text-xl font-bold text-accent-foreground">
-            {initials}
-          </AvatarFallback>
-        </Avatar>
-        <div>
-          <p className="forge-eyebrow mb-3">Your builder identity</p><h1 className="text-3xl font-extrabold tracking-tight">Your profile</h1>
-          <p className="text-sm text-muted-foreground">
-            Team owners see this when you apply. Your email stays private.
-          </p>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
+    <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-10">
+      <header className="overflow-hidden rounded-2xl border bg-card">
+        <div className="builder-cover">
+          <div className="builder-portrait">
+            <Avatar className="h-24 w-24 rounded-lg border-2 border-[#221911] sm:h-28 sm:w-28">
+              <AvatarImage src={profile.avatar_url ?? undefined} alt="Your profile picture" />
+              <AvatarFallback className="rounded-none bg-[#211b17] font-mono text-3xl font-bold text-orange-200">{initials}</AvatarFallback>
+            </Avatar>
+          </div>
+          <div className="min-w-0">
+            <p className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-orange-300"><Fingerprint size={16} /> Builder profile</p>
+            <h1 className="break-words text-3xl font-extrabold tracking-tight sm:text-5xl">{profile.display_name || 'Your profile'}</h1>
+            {(profile.course || profile.college) && <p className="mt-2 text-sm text-stone-300">{[profile.course, profile.college].filter(Boolean).join(' · ')}</p>}
+            {profile.skills.length > 0 && <div className="mt-4 flex flex-wrap gap-2">{profile.skills.slice(0, 4).map(skill => <span key={skill} className="rounded border border-white/20 px-2 py-1 font-mono text-xs text-orange-100">{skill}</span>)}</div>}
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 px-4 py-3 sm:px-6">
             <input
               ref={fileRef}
               type="file"
@@ -232,11 +238,10 @@ export function ProfileEditor() {
               </Button>
             )}
             <Button asChild size="sm" variant="ghost">
-              <Link href={`/u/${user.id}`}>View public profile</Link>
+              <Link href={`/u/${user.id}`}>View public profile <ExternalLink className="ml-2 h-4 w-4" /></Link>
             </Button>
-          </div>
         </div>
-      </div>
+      </header>
 
       {saved && (
         <p className="mt-4 rounded-lg border border-[hsl(150_60%_40%_/_0.3)] bg-[hsl(150_60%_45%_/_0.08)] p-3 text-sm font-medium text-[hsl(150_55%_28%)]">
@@ -249,8 +254,14 @@ export function ProfileEditor() {
         </p>
       )}
 
-      <nav className="section-jumps" aria-label="Profile sections"><a href="#identity">About you</a><a href="#expertise">Skills and interests</a><a href="#availability">Availability and links</a></nav>
-      <div className="forge-panel form-section"><h2 id="identity">About you</h2>
+      <div className="mt-6 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_17rem]">
+      <div className="min-w-0">
+      <nav className="builder-jumps" aria-label="Profile sections">
+        <a href="#identity"><Fingerprint /> About you</a>
+        <a href="#expertise"><Code2 /> Skills and interests</a>
+        <a href="#availability"><Link2 /> Availability and links</a>
+      </nav>
+      <section className="forge-panel form-section"><h2 id="identity">About you</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="display-name">Display name</Label>
@@ -331,6 +342,8 @@ export function ProfileEditor() {
           <p className="text-xs text-muted-foreground">{(profile.bio ?? '').length}/400</p>
         </div>
 
+      </section>
+      <section className="forge-panel form-section">
         <h2 id="expertise">Skills and interests</h2>
         <TagSection
           label="Technical skills"
@@ -356,6 +369,8 @@ export function ProfileEditor() {
           onToggle={(v) => toggleSkill(v, 'preferred_roles')}
         />
 
+      </section>
+      <section className="forge-panel form-section">
         <h2 id="availability">Availability and links</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
@@ -442,14 +457,15 @@ export function ProfileEditor() {
             )}
           </Button>
         </div>
+      </section>
       </div>
 
       {/* Public preview */}
-      <div className="mt-10">
+      <aside className="min-w-0 xl:sticky xl:top-24">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-          How owners see you
+          Team owner preview
         </h2>
-        <div className="mt-3 rounded-2xl border border-border bg-card p-6">
+        <div className="mt-3 rounded-xl border border-t-4 border-border border-t-orange-500 bg-card p-5 [overflow-wrap:anywhere]">
           <div className="flex items-center gap-3">
             <Avatar className="h-12 w-12">
               <AvatarImage src={profile.avatar_url ?? undefined} alt="" />
@@ -465,7 +481,7 @@ export function ProfileEditor() {
                 {profile.graduation_year ? ` · ${profile.graduation_year}` : ''}
               </p>
             </div>
-            <div className="ml-auto flex gap-2">
+            <div className="ml-auto flex flex-wrap gap-2">
               {profile.github_url && <Github className="h-4 w-4 text-muted-foreground" />}
               {profile.linkedin_url && <Linkedin className="h-4 w-4 text-muted-foreground" />}
               {profile.portfolio_url && <ExternalLink className="h-4 w-4 text-muted-foreground" />}
@@ -474,6 +490,7 @@ export function ProfileEditor() {
           {profile.bio && (
             <p className="mt-4 text-sm leading-relaxed text-foreground/85">{profile.bio}</p>
           )}
+          <p className="mt-3 text-xs text-muted-foreground">Your email stays private.</p>
           <Separator className="my-4" />
           <div className="flex flex-wrap gap-1.5">
             {(profile.skills.length ? profile.skills : ['Add your skills']).map((s) => (
@@ -486,6 +503,7 @@ export function ProfileEditor() {
             </p>
           )}
         </div>
+      </aside>
       </div>
     </div>
   );
