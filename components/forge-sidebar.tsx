@@ -2,10 +2,29 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, type PointerEvent } from "react";
 import { Home, Users, Zap, School, Plus, LayoutDashboard, MessageCircle, UserRound, LifeBuoy, LogIn, ChevronsLeft, ChevronsRight } from "lucide-react";
 import { useAuth } from "@/components/auth-provider";
 import { ForgeWordmark } from "@/components/forge-logo";
+
+export const ribbonInteraction = {
+  onPointerMove(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const panel = event.currentTarget;
+    const rect = panel.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    panel.style.setProperty("--ribbon-x", ((x / rect.width - .5) * 14) + "px");
+    panel.style.setProperty("--ribbon-y", ((y / rect.height - .5) * 22) + "px");
+    panel.style.setProperty("--glow-x", x + "px");
+    panel.style.setProperty("--glow-y", y + "px");
+  },
+  onPointerLeave(event: PointerEvent<HTMLElement>) {
+    for (const key of ["--ribbon-x", "--ribbon-y", "--glow-x", "--glow-y"]) {
+      event.currentTarget.style.removeProperty(key);
+    }
+  },
+};
 
 const discover = [
   { href: "/", label: "Home", icon: Home },
@@ -36,14 +55,7 @@ export function SidebarLinks({ compact = false, onNavigate }: { compact?: boolea
       <Icon size={19} aria-hidden="true" />{!compact && <span>{label}</span>}
     </Link>;
   }
-  return <nav aria-label="Site navigation" className="terminal-nav flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3"
-    onPointerMove={event => {
-      if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const panel = event.currentTarget;
-      const rect = panel.getBoundingClientRect();
-      panel.style.setProperty("--ribbon-offset", ((event.clientX - rect.left) / rect.width * 8 - 4) + "px");
-    }}
-    onPointerLeave={event => event.currentTarget.style.removeProperty("--ribbon-offset")}>
+  return <nav aria-label="Site navigation" className="terminal-nav flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-3">
     {!compact && <div className="sidebar-prompt" aria-hidden="true">
       <span>~/forge</span><b>❯</b><code>{hovered ?? focused ?? path}</code><i />
     </div>}
@@ -53,14 +65,13 @@ export function SidebarLinks({ compact = false, onNavigate }: { compact?: boolea
       {!compact && user && <p className="forge-eyebrow px-3 pb-2">Workspace</p>}
       {user ? workspace.map(item) : item({ href: "/login", label: "Sign in", icon: LogIn })}
     </div>
-    <div aria-hidden="true" className="sidebar-binary-ribbon" />
     <div className="mt-auto border-t pt-3">{item({ href: "/contact", label: "Help & contact", icon: LifeBuoy })}</div>
   </nav>;
 }
 
 export function ForgeSidebar() {
   const [compact, setCompact] = useState(false);
-  return <aside className={'forge-sidebar terminal-surface' + (compact ? ' is-compact' : '')}>
+  return <aside {...ribbonInteraction} className={'forge-sidebar terminal-surface' + (compact ? ' is-compact' : '')}>
     <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b px-4">
       {!compact && <ForgeWordmark />}
       <button type="button" className="mx-auto rounded-md p-2 hover:bg-secondary last:mr-0" aria-expanded={!compact}
