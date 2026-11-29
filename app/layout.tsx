@@ -5,6 +5,7 @@ import { Inter } from 'next/font/google';
 import { AuthProvider } from '@/components/auth-provider';
 import { ThemeProvider } from '@/components/theme-provider';
 import { ProfileBanner } from '@/components/profile-banner';
+import { ForgeSidebar } from '@/components/forge-sidebar';
 import { Navbar } from '@/components/navbar';
 import { WorkspaceStrip } from '@/components/workspace-strip';
 import { Footer } from '@/components/footer';
@@ -31,14 +32,17 @@ export default function RootLayout({
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <AuthProvider>
-            <div className="flex min-h-screen flex-col">
-              <a href="#main-content" className="sr-only focus:not-sr-only focus:p-3">Skip to content</a>
+            <div className="flex min-h-screen">
+              <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-background focus:p-3">Skip to content</a>
               <PointerLight />
-              <Navbar />
+              <ForgeSidebar />
+              <div className="flex min-w-0 flex-1 flex-col">
+                <Navbar />
               <ProfileBanner />
               <WorkspaceStrip />
               <main id="main-content" className="flex-1">{children}</main>
               <Footer />
+              </div>
             </div>
             <Toaster />
           </AuthProvider>
