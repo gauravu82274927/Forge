@@ -11,11 +11,11 @@ interface Props {
   onUnsupported?: () => void;
 }
 
-const LIME = 0xbdea2a;
+const COPPER = 0xf67a31;
 const EMBER = 0xf97d2b;
 
 /**
- * The Forge assistant character, rendered with three.js: a lime robot head with a
+ * The Forge assistant character, rendered with three.js: a copper robot head with a
  * dark visor, glowing eyes and an ember antenna, floating over a glowing ring.
  * The head follows the cursor, blinks, and bobs. Honors prefers-reduced-motion.
  */
@@ -64,14 +64,14 @@ export default function AssistantOrb({ thinking = false, className, onUnsupporte
       return o;
     };
 
-    const limeMat = track(
-      new THREE.MeshPhysicalMaterial({ color: LIME, roughness: 0.32, metalness: 0.05, clearcoat: 0.8, clearcoatRoughness: 0.2 })
+    const copperMat = track(
+      new THREE.MeshPhysicalMaterial({ color: COPPER, roughness: 0.32, metalness: 0.05, clearcoat: 0.8, clearcoatRoughness: 0.2 })
     );
     const visorMat = track(new THREE.MeshPhysicalMaterial({ color: 0x15130f, roughness: 0.12, metalness: 0.3, clearcoat: 1 }));
     const emberMat = track(
       new THREE.MeshStandardMaterial({ color: EMBER, emissive: EMBER, emissiveIntensity: 0.9, roughness: 0.4 })
     );
-    const eyeMat = track(new THREE.MeshBasicMaterial({ color: 0xdcff6b }));
+    const eyeMat = track(new THREE.MeshBasicMaterial({ color: 0xffd09f }));
 
     const robot = new THREE.Group();
     scene.add(robot);
@@ -79,7 +79,7 @@ export default function AssistantOrb({ thinking = false, className, onUnsupporte
     const head = new THREE.Group();
     robot.add(head);
 
-    const skull = new THREE.Mesh(track(new THREE.SphereGeometry(1, 48, 48)), limeMat);
+    const skull = new THREE.Mesh(track(new THREE.SphereGeometry(1, 48, 48)), copperMat);
     skull.scale.set(1.02, 0.92, 0.95);
     head.add(skull);
 
@@ -104,7 +104,7 @@ export default function AssistantOrb({ thinking = false, className, onUnsupporte
       head.add(ear);
     });
 
-    const stem = new THREE.Mesh(track(new THREE.CylinderGeometry(0.035, 0.035, 0.34, 12)), limeMat);
+    const stem = new THREE.Mesh(track(new THREE.CylinderGeometry(0.035, 0.035, 0.34, 12)), copperMat);
     stem.position.set(0, 1.0, 0);
     head.add(stem);
     const bulb = new THREE.Mesh(track(new THREE.SphereGeometry(0.115, 24, 24)), emberMat);
@@ -116,7 +116,7 @@ export default function AssistantOrb({ thinking = false, className, onUnsupporte
     ring.rotation.x = Math.PI / 2;
     ring.position.set(0, -1.22, 0);
     robot.add(ring);
-    const ring2 = new THREE.Mesh(track(new THREE.TorusGeometry(0.62, 0.025, 12, 64)), limeMat);
+    const ring2 = new THREE.Mesh(track(new THREE.TorusGeometry(0.62, 0.025, 12, 64)), copperMat);
     ring2.rotation.x = Math.PI / 2;
     ring2.position.set(0, -1.22, 0);
     robot.add(ring2);

@@ -39,11 +39,11 @@ function FlatBot({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
       <circle cx="32" cy="14" r="4" fill="hsl(22 92% 56%)" />
-      <rect x="30.5" y="14" width="3" height="8" fill="hsl(76 85% 52%)" />
-      <rect x="10" y="22" width="44" height="34" rx="16" fill="hsl(76 85% 52%)" />
+      <rect x="30.5" y="14" width="3" height="8" fill="hsl(var(--ember))" />
+      <rect x="10" y="22" width="44" height="34" rx="16" fill="hsl(var(--ember))" />
       <rect x="16" y="30" width="32" height="18" rx="9" fill="hsl(24 12% 8%)" />
-      <rect x="23" y="35" width="5" height="8" rx="2.5" fill="hsl(76 100% 70%)" />
-      <rect x="36" y="35" width="5" height="8" rx="2.5" fill="hsl(76 100% 70%)" />
+      <rect x="23" y="35" width="5" height="8" rx="2.5" fill="#ffd09f" />
+      <rect x="36" y="35" width="5" height="8" rx="2.5" fill="#ffd09f" />
     </svg>
   );
 }

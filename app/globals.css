@@ -3,31 +3,32 @@
 @tailwind utilities;
 
 :root {
-  --background: 220 20% 97%;
-  --foreground: 225 18% 10%;
+  --background: 35 36% 97%;
+  --foreground: 24 17% 10%;
   --card: 0 0% 100%;
-  --card-foreground: 225 18% 10%;
+  --card-foreground: 24 17% 10%;
   --popover: 0 0% 100%;
-  --popover-foreground: 225 18% 10%;
-  --primary: 225 18% 10%;
+  --popover-foreground: 24 17% 10%;
+  --primary: 24 17% 10%;
   --primary-foreground: 0 0% 98%;
-  --secondary: 220 14% 93%;
+  --secondary: 32 24% 92%;
   --secondary-foreground: 30 10% 12%;
-  --muted: 220 14% 93%;
+  --muted: 32 24% 92%;
   --muted-foreground: 30 6% 42%;
-  --accent: 76 85% 52%;
-  --accent-foreground: 76 90% 10%;
-  --ember: 22 92% 56%;
+  --accent: var(--ember);
+  --accent-foreground: 19 66% 9%;
+  --ember: 22 92% 58%;
+  --accent-ink: 20 84% 32%;
   --ember-foreground: 22 90% 10%;
   --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 98%;
   --success: 150 60% 38%;
   --warning: 35 90% 48%;
-  --border: 220 14% 86%;
-  --input: 220 12% 80%;
-  --ring: 76 85% 42%;
-  --chart-1: 76 85% 52%;
-  --chart-2: 225 18% 10%;
+  --border: 32 18% 84%;
+  --input: 30 15% 73%;
+  --ring: 20 84% 36%;
+  --chart-1: var(--ember);
+  --chart-2: 24 17% 10%;
   --chart-3: 150 60% 38%;
   --chart-4: 35 90% 48%;
   --chart-5: 200 70% 40%;
@@ -35,27 +36,27 @@
 }
 
 .dark {
-  --background: 225 18% 5%;
+  --background: 24 14% 7%;
   --foreground: 40 20% 96%;
-  --card: 225 14% 9%;
+  --card: 24 12% 11%;
   --card-foreground: 40 20% 96%;
-  --popover: 225 14% 9%;
+  --popover: 24 12% 11%;
   --popover-foreground: 40 20% 96%;
   --primary: 40 20% 96%;
-  --primary-foreground: 225 18% 10%;
-  --secondary: 225 12% 13%;
+  --primary-foreground: 24 17% 10%;
+  --secondary: 25 12% 16%;
   --secondary-foreground: 40 20% 96%;
-  --muted: 225 12% 13%;
-  --muted-foreground: 220 8% 65%;
-  --accent: 76 85% 52%;
-  --accent-foreground: 76 90% 10%;
-  --ember: 22 92% 58%;
+  --muted: 25 12% 16%;
+  --muted-foreground: 30 9% 69%;
+  --accent: var(--ember);
+  --accent-foreground: 19 66% 9%;
+  --accent-ink: var(--ember);
   --ember-foreground: 22 90% 10%;
   --destructive: 0 62% 40%;
   --destructive-foreground: 0 0% 98%;
-  --border: 225 12% 18%;
-  --input: 225 12% 24%;
-  --ring: 76 85% 52%;
+  --border: 26 12% 23%;
+  --input: 26 12% 33%;
+  --ring: var(--ember);
 }
 
 @layer base {
@@ -78,12 +79,12 @@
       linear-gradient(to bottom, hsl(var(--border) / 0.5) 1px, transparent 1px);
     background-size: 44px 44px;
   }
-  /* Lime to ember: the "spark leaving the forge" accent used for highlights. */
+  /* Warm highlights for brand surfaces. */
   .bg-forge-gradient {
-    background-image: linear-gradient(90deg, hsl(var(--accent)), hsl(var(--ember)));
+    background-image: linear-gradient(90deg, hsl(var(--accent)), hsl(35 95% 64%));
   }
   .text-forge-gradient {
-    background-image: linear-gradient(90deg, hsl(var(--accent)), hsl(var(--ember)));
+    background-image: linear-gradient(90deg, hsl(var(--accent)), hsl(35 95% 64%));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -121,42 +122,36 @@
 }
 
 /* Shared surfaces and navigation */
-:root { --accent: 165 82% 60%; --ring: 175 83% 34%; --blueprint: #3736b8; }
-.dark { --background: 228 23% 7%; --card: 231 19% 11%; --popover: 231 19% 11%; --secondary: 231 19% 15%; --border: 230 15% 24%; --input: 230 13% 32%; --accent: 165 82% 60%; --ring: 165 82% 60%; }
 .workspace-rail { border-bottom: 1px solid hsl(var(--border)); background: hsl(var(--card)); }
-.forge-page-heading { border-left: 4px solid hsl(var(--accent)); background-image: linear-gradient(115deg, hsl(var(--card)) 55%, hsl(239 80% 65% / .13)); }
+.forge-page-heading { border-left: 4px solid hsl(var(--accent)); background-image: linear-gradient(115deg, hsl(var(--card)) 55%, hsl(var(--ember) / .13)); }
 .forge-panel, .route-tile, .forge-page-heading, .forge-console { position: relative; isolation: isolate; }
 :is(.forge-panel,.route-tile,.forge-page-heading,.forge-console)[data-lit]::after {
   content: ""; pointer-events: none; position: absolute; inset: 0; z-index: 2; border-radius: inherit;
-  background: radial-gradient(160px circle at var(--light-x) var(--light-y), hsl(170 92% 70% / .095), transparent);
+  background: radial-gradient(160px circle at var(--light-x) var(--light-y), hsl(var(--ember) / .095), transparent);
 }
-.launch-hero { border-bottom: 1px solid hsl(var(--border)); background: radial-gradient(ellipse at 85% 42%, hsl(246 78% 60% / .14), transparent 55%), hsl(var(--background)); }
+.launch-hero { border-bottom: 1px solid hsl(var(--border)); background: radial-gradient(ellipse at 85% 42%, hsl(var(--ember) / .14), transparent 55%), hsl(var(--background)); }
 .launch-label { display: flex; align-items: center; gap: .65rem; font: 600 .7rem/1.5 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
 .launch-label span { width: 1.65rem; height: 3px; background: currentColor; }
 .launch-title { font-size: clamp(3.55rem,7vw,6rem); font-weight: 700; letter-spacing: -.078em; line-height: .97; margin-top: 1.25rem; }
-.launch-title em { font-family: Georgia, serif; font-weight: 400; color: #16675e; letter-spacing: -.075em; }
-.dark .launch-title em { color: #80eed1; }
-.forge-console { color: #f5f5ff; min-width: 0; border: 1px solid #7776bc; border-radius: 17px; overflow: hidden; background: #171824; box-shadow: 0 16px 38px -20px #09051da0; }
+.launch-title em { font-family: Georgia, serif; font-weight: 400; color: hsl(var(--accent-ink)); letter-spacing: -.075em; }
+.forge-console { color: #fff6eb; min-width: 0; border: 1px solid #92603f; border-radius: 17px; overflow: hidden; background: #201812; box-shadow: 0 16px 38px -20px #23100580; }
 .console-bar,.console-action,.console-caption { display: flex; align-items: center; justify-content: space-between; }
-.console-bar { padding: .8rem 1.2rem; font: .76rem ui-monospace,monospace; background: #212130; }
+.console-bar { padding: .8rem 1.2rem; font: .76rem ui-monospace,monospace; background: #271e18; }
 .console-bar span { display: inline-flex; align-items: center; gap: .65rem; }
-.console-bar code { color: #a8eedd; }
-.console-stage { position: relative; padding: 1.1rem 1.25rem; background-color: var(--blueprint); background-image: radial-gradient(circle at 49% 45%, #7164ff88, transparent 69%), linear-gradient(#bab8ff24 1px,transparent 1px),linear-gradient(90deg,#bab8ff24 1px,transparent 1px); background-size: auto,21px 21px,21px 21px; }
-.console-caption,.console-file { font: .7rem/1.5 ui-monospace,monospace; color: #e5e2ff; }
+.console-bar code { color: #ffc297; }
+.console-stage { position: relative; padding: 1.1rem 1.25rem; background-color: #753619; background-image: radial-gradient(circle at 49% 45%, #dc783b65, transparent 69%), linear-gradient(#ffb88224 1px,transparent 1px),linear-gradient(90deg,#ffb88224 1px,transparent 1px); background-size: auto,21px 21px,21px 21px; }
+.console-caption,.console-file { font: .7rem/1.5 ui-monospace,monospace; color: #fff0df; }
 .skill-deck { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; margin: 1.15rem auto 1.4rem; width: min(78%,290px); transform: perspective(600px) rotateX(17deg) rotateZ(-9deg); }
-.skill-deck button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; min-height: 79px; border-radius: 12px; background: linear-gradient(145deg,#f3f2ff,#b9adeb); border: 1px solid #f5f1ff; color: #2b2349; box-shadow: 0 6px #867ab1,0 9px #3d3565,0 13px 12px #110d555c; transition: transform .18s, background .18s; font: 650 .76rem ui-monospace,monospace; }
+.skill-deck button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; min-height: 79px; border-radius: 12px; background: linear-gradient(145deg,#fff4e7,#ddbaa2); border: 1px solid #fff7ed; color: #321b10; box-shadow: 0 6px #95725e,0 9px #593c2d,0 13px 12px #2e100a65; transition: transform .18s, background .18s; font: 650 .76rem ui-monospace,monospace; }
 .skill-deck button svg { width: 26px; height: 26px; }
-.skill-deck button[aria-pressed=true] { background: linear-gradient(145deg,#baffdc,#5ce6b9); border-color: #c7ffe1; box-shadow: 0 4px #339676,0 7px #244954,0 10px 10px #110d5566; transform: translateY(3px); }
+.skill-deck button[aria-pressed=true] { background: linear-gradient(145deg,#ffb176,hsl(var(--ember))); border-color: #ffd6ad; box-shadow: 0 4px #b34f1b,0 7px #703715,0 10px 10px #2a130c66; transform: translateY(3px); }
 .skill-deck button:focus-visible { outline: 3px solid white; outline-offset: 5px; }
 @media (hover:hover) { .skill-deck button:hover { transform: translateY(-3px); } }
 .console-file { display: block; text-align: right; }
-.console-action { padding: .95rem 1.2rem; font-size: .9rem; font-weight: 600; background: #1d1f31; color: #a3f9df; }
-.console-action:hover { background: #2f324a; }
+.console-action { padding: .95rem 1.2rem; font-size: .9rem; font-weight: 600; background: #2e2018; color: #ffbe8e; }
+.console-action:hover { background: #453024; }
 .route-tile { border: 1px solid hsl(var(--border)); background: hsl(var(--card)); border-radius: 13px; padding: 1.25rem; transition: border-color .18s, transform .18s; }
-.route-tile div { display: flex; justify-content: space-between; color: #407e72; }
-.dark .route-tile div { color: #90dcca; }
-.route-tile:nth-child(2) div { color: #8464cb; }
-.route-tile:nth-child(3) div { color: #ba7451; }
+.route-tile div { display: flex; justify-content: space-between; color: hsl(var(--accent-ink)); }
 .route-tile h2 { font-weight: 650; font-size: 1.17rem; margin: 1.25rem 0 .25rem; }
 .route-tile p { font-size: .87rem; color: hsl(var(--muted-foreground)); }
 .route-tile:hover { border-color: hsl(var(--ring)); transform: translateY(-2px); }

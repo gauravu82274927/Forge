@@ -30,9 +30,9 @@ export function ForgeMark({ className }: { className?: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="22.5" cy="9.5" r="2.6" fill="hsl(22 92% 58%)" />
-      <circle cx="19.5" cy="16" r="2.6" fill="hsl(22 92% 58%)" />
-      <circle cx="11" cy="23" r="2.6" fill="hsl(22 92% 58%)" />
+      <circle cx="22.5" cy="9.5" r="2.6" fill="hsl(var(--ember))" />
+      <circle cx="19.5" cy="16" r="2.6" fill="hsl(var(--ember))" />
+      <circle cx="11" cy="23" r="2.6" fill="hsl(var(--ember))" />
     </svg>
   );
 }

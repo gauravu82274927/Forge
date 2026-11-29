@@ -20,7 +20,7 @@ export default function ShareButton({ title, path }) {
 
   return (
     <div className="flex gap-2">
-      <button onClick={share} className="rounded-lg bg-lime-300 px-3 py-1.5 font-medium">
+      <button onClick={share} className="rounded-lg bg-accent text-accent-foreground px-3 py-1.5 font-medium">
         Share on WhatsApp
       </button>
       <button onClick={copy} className="rounded-lg border px-3 py-1.5">

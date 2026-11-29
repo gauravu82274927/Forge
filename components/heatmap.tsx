@@ -7,10 +7,10 @@ import type { HeatDay, HeatLevel } from '@/lib/heatmap';
 // Brand lime (hue 76). Class names are written out in full so Tailwind can see them.
 const LEVEL_CLASS: Record<HeatLevel, string> = {
   0: 'bg-border',
-  1: 'bg-[hsl(76,70%,85%)] dark:bg-[hsl(76,35%,22%)]',
-  2: 'bg-[hsl(76,75%,70%)] dark:bg-[hsl(76,50%,34%)]',
-  3: 'bg-[hsl(76,85%,52%)] dark:bg-[hsl(76,70%,44%)]',
-  4: 'bg-[hsl(76,90%,32%)] dark:bg-[hsl(76,90%,58%)]',
+  1: 'bg-[hsl(22,70%,85%)] dark:bg-[hsl(22,35%,22%)]',
+  2: 'bg-[hsl(22,75%,70%)] dark:bg-[hsl(22,50%,34%)]',
+  3: 'bg-[hsl(22,85%,52%)] dark:bg-[hsl(22,70%,44%)]',
+  4: 'bg-[hsl(22,90%,32%)] dark:bg-[hsl(22,90%,58%)]',
 };
 const CELL = 10;
 const GAP = 3;
