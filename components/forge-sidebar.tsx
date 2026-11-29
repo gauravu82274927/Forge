@@ -14,13 +14,11 @@ export const ribbonInteraction = {
     const rect = panel.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
-    panel.style.setProperty("--ribbon-x", ((x / rect.width - .5) * 14) + "px");
-    panel.style.setProperty("--ribbon-y", ((y / rect.height - .5) * 22) + "px");
     panel.style.setProperty("--glow-x", x + "px");
     panel.style.setProperty("--glow-y", y + "px");
   },
   onPointerLeave(event: PointerEvent<HTMLElement>) {
-    for (const key of ["--ribbon-x", "--ribbon-y", "--glow-x", "--glow-y"]) {
+    for (const key of ["--glow-x", "--glow-y"]) {
       event.currentTarget.style.removeProperty(key);
     }
   },
